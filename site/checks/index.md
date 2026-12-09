@@ -1,6 +1,6 @@
 ---
 title: Checks · cfsite
-description: Visual regression against production, Lighthouse scores, a link checker and Claude code review on every pull request.
+description: Visual regression against production, Lighthouse scores, a link checker, a Markdown completeness test and Claude code review on every pull request.
 url: https://cfsite.klaska.net/checks/
 ---
 
@@ -37,6 +37,16 @@ Details that make the numbers usable:
 ## Link checker
 
 [link-checker.yml](https://github.com/radimklaska/cfsite/blob/main/.github/workflows/link-checker.yml) runs [lychee](https://lychee.cli.rs/) over the published folder on pull requests, every Monday and by hand. Links that cannot work by design (this site links to a missing page on purpose) and sites that block CI runners are excluded, each with a comment saying why. Links to private repositories always fail: they look like 404s from outside. Links to this repository's own files are checked against the pull request's files (`--remap`), so a new file can be linked in the same pull request.
+
+## Markdown versions
+
+[tests/markdown.test.mjs](https://github.com/radimklaska/cfsite/blob/main/tests/markdown.test.mjs) makes sure the hand-written [Markdown versions](/hosting/#markdown) keep up with the pages. It runs in the deploy job before anything is uploaded, so an incomplete Markdown page stops both the preview and the production deploy. Locally: `npm test`.
+
+- Every page (each `index.html` under `site/`, found on disk, so a new page cannot be forgotten) has an `index.md`, linked from its `<head>`, from a `Link` rule in `_headers` and from `llms.txt`.
+- The Markdown holds all of the page's `<main>`: the same headings at the same levels, every paragraph, list item, table cell and code block in the same order, and every link target. Emphasis, code marks and line wrapping do not count. The navigation and footer are left out on purpose, and extra text is allowed.
+- `robots.txt` and the `Content-Signal` header in `_headers` say the same.
+
+No dependencies: Node's own test runner, and the pages are simple enough to read with regular expressions.
 
 ## Claude code review
 

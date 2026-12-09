@@ -15,6 +15,7 @@ to the setup must update the page that explains it, and the other way round.
 - `site/<page>/index.md`: the Markdown version of every page (its `<main>` only), written
   by hand. A page change updates its `index.md` in the same commit; a new page also needs
   the `<link rel="alternate">`, a `Link` rule in `_headers` and a line in `site/llms.txt`.
+  `npm test` (`tests/markdown.test.mjs`, run by the deploy job) checks all of that.
 - `wrangler.jsonc`: assets-only Worker `cfsite`, custom domain cfsite.klaska.net.
 - `www-redirect/`: Worker `cfsite-www` on www.cfsite.klaska.net, 301 to the hostname
   without `www.`. Deployed by the production job after the site.

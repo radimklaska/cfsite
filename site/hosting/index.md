@@ -52,7 +52,7 @@ Every page has a Markdown copy next to it, for AI agents and other tools that re
 - the same link as a `Link` header on the page's response, one rule per page in [_headers](https://github.com/radimklaska/cfsite/blob/main/site/_headers);
 - [/llms.txt](/llms.txt), which lists every Markdown page with a line about each, as proposed on [llmstxt.org](https://llmstxt.org/).
 
-The Markdown files are written by hand and committed with the pages, so there is still no build step.
+The Markdown files are written by hand and committed with the pages, so there is still no build step. A test makes sure none of a page's text or links is missing from its Markdown ([Checks](/checks/#markdown)).
 
 Not done here: answering `Accept: text/markdown` with Markdown on the page's own URL. An assets-only Worker serves one file per path, so that needs either Worker code on every request, or Cloudflare's [Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/), a zone setting that converts the HTML at the edge, keeps the site's own `Content-Signal` header, and needs a paid plan (Pro and up).
 

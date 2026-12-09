@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checks · cfsite</title>
-  <meta name="description" content="Visual regression against production, Lighthouse scores, a link checker and Claude code review on every pull request.">
+  <meta name="description" content="Visual regression against production, Lighthouse scores, a link checker, a Markdown completeness test and Claude code review on every pull request.">
   <link rel="canonical" href="https://cfsite.klaska.net/checks/">
   <link rel="alternate" type="text/markdown" href="/checks/index.md">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -86,6 +86,26 @@
       Links to private repositories always fail: they look like 404s from outside. Links to this
       repository's own files are checked against the pull request's files
       (<code>--remap</code>), so a new file can be linked in the same pull request.</p>
+
+    <h2 id="markdown">Markdown versions</h2>
+    <p><a href="https://github.com/radimklaska/cfsite/blob/main/tests/markdown.test.mjs">tests/markdown.test.mjs</a> makes sure the
+      hand-written <a href="/hosting/#markdown">Markdown versions</a> keep up with the pages. It
+      runs in the deploy job before anything is uploaded, so an incomplete Markdown page stops
+      both the preview and the production deploy. Locally: <code>npm test</code>.</p>
+    <ul>
+      <li>Every page (each <code>index.html</code> under <code>site/</code>, found on disk, so a
+        new page cannot be forgotten) has an <code>index.md</code>, linked from its
+        <code>&lt;head&gt;</code>, from a <code>Link</code> rule in <code>_headers</code> and
+        from <code>llms.txt</code>.</li>
+      <li>The Markdown holds all of the page's <code>&lt;main&gt;</code>: the same headings at
+        the same levels, every paragraph, list item, table cell and code block in the same
+        order, and every link target. Emphasis, code marks and line wrapping do not count. The
+        navigation and footer are left out on purpose, and extra text is allowed.</li>
+      <li><code>robots.txt</code> and the <code>Content-Signal</code> header in
+        <code>_headers</code> say the same.</li>
+    </ul>
+    <p>No dependencies: Node's own test runner, and the pages are simple enough to read with
+      regular expressions.</p>
 
     <h2 id="claude">Claude code review</h2>
     <p><code>claude-code-review.yml</code> reviews every pull request automatically, and

@@ -16,7 +16,8 @@ template for a new site (see [New site](https://cfsite.klaska.net/new-site/)).
   `site/robots.txt` and as a `Content-Signal` header on every response (`site/_headers`).
 - Markdown versions for AI agents: `site/<page>/index.md` next to every `index.html`,
   written by hand, linked from the page's `<head>`, a `Link` header (`site/_headers`) and
-  `site/llms.txt`. No `Accept: text/markdown` negotiation (that would need Worker code or
+  `site/llms.txt`; `npm test` (`tests/markdown.test.mjs`, run by the deploy job before any
+  upload) fails if one misses a page's text or links. No `Accept: text/markdown` negotiation (that would need Worker code or
   Cloudflare's Markdown for Agents, a paid-plan zone setting).
 - Analytics: Cloudflare Web Analytics, added by the klaska.net zone (no tag in the code).
 
@@ -43,5 +44,6 @@ template for a new site (see [New site](https://cfsite.klaska.net/new-site/)).
 ```sh
 npm ci
 npx wrangler dev                                   # http://localhost:8787, with 404 + redirects
+npm test                                           # Markdown versions complete, content signals agree
 PREVIEW_URL=http://localhost:8787 npx playwright test   # visual test against production
 ```

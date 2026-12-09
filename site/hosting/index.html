@@ -110,7 +110,8 @@
         each, as proposed on <a href="https://llmstxt.org/">llmstxt.org</a>.</li>
     </ul>
     <p>The Markdown files are written by hand and committed with the pages, so there is still no
-      build step.</p>
+      build step. A test makes sure none of a page's text or links is missing from its Markdown
+      (<a href="/checks/#markdown">Checks</a>).</p>
     <p>Not done here: answering <code>Accept: text/markdown</code> with Markdown on the page's
       own URL. An assets-only Worker serves one file per path, so that needs either Worker code
       on every request, or Cloudflare's

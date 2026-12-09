@@ -8,7 +8,7 @@
 
 # The Markdown version of each page, explained on
 # https://cfsite.klaska.net/hosting/#markdown. One rule per page (a /:page/ rule would
-# also add the header to 404s).
+# also add the header to 404s); tests/markdown.test.mjs checks the list is complete.
 /
   Link: </index.md>; rel="alternate"; type="text/markdown"
 /hosting/

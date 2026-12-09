@@ -38,6 +38,7 @@ It is also the starting point for a new site: copy [the repository](https://gith
 | [Visual regression](/checks/#visual), [Lighthouse](/checks/#lighthouse) | [.github/workflows/deploy.yml](https://github.com/radimklaska/cfsite/blob/main/.github/workflows/deploy.yml) |
 | [Lighthouse job summary](/checks/#lighthouse) | [.github/lighthouse-summary.jq](https://github.com/radimklaska/cfsite/blob/main/.github/lighthouse-summary.jq) |
 | [Screenshot comparison and diffs page](/checks/#visual) | [tests/visual.spec.mjs](https://github.com/radimklaska/cfsite/blob/main/tests/visual.spec.mjs), [tests/visual-report.mjs](https://github.com/radimklaska/cfsite/blob/main/tests/visual-report.mjs) |
+| [Markdown completeness test](/checks/#markdown) | [tests/markdown.test.mjs](https://github.com/radimklaska/cfsite/blob/main/tests/markdown.test.mjs) |
 | [Link checker](/checks/#links) | [.github/workflows/link-checker.yml](https://github.com/radimklaska/cfsite/blob/main/.github/workflows/link-checker.yml) |
 | [Claude code review](/checks/#claude) | [.github/workflows/claude-code-review.yml](https://github.com/radimklaska/cfsite/blob/main/.github/workflows/claude-code-review.yml) |
 | [Docs in the repository](/new-site/#docs) | [README.md](https://github.com/radimklaska/cfsite/blob/main/README.md), [CLAUDE.md](https://github.com/radimklaska/cfsite/blob/main/CLAUDE.md) |
