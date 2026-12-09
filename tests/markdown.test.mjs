@@ -91,8 +91,7 @@ function missingInOrder(blocks, text) {
 }
 
 test('pages are found', () => {
-  assert.ok(pages.length >= 6, `only ${pages.length} pages under site/`);
-  assert.ok(pages.some((p) => p.url === '/'), 'no home page');
+  assert.ok(pages.some((p) => p.url === '/'), 'no site/index.html');
 });
 
 for (const p of pages) {

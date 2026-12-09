@@ -116,8 +116,10 @@
       own URL. An assets-only Worker serves one file per path, so that needs either Worker code
       on every request, or Cloudflare's
       <a href="https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/">Markdown for Agents</a>,
-      a zone setting that converts the HTML at the edge, keeps the site's own
-      <code>Content-Signal</code> header, and needs a paid plan (Pro and up).</p>
+      a zone setting that converts the HTML at the edge and keeps the site's own
+      <code>Content-Signal</code> header. It needs a paid plan (Pro and up), and its
+      documentation does not say whether it converts responses from a Worker, so it is
+      untried here.</p>
 
     <h2 id="analytics">Analytics</h2>
     <p>Cloudflare Web Analytics is switched on for the whole klaska.net zone with automatic
