@@ -108,7 +108,7 @@ jobs:
       #   - run: bundle exec jekyll build   (and point assets.directory at ./_site)
       # Fail early if the output is incomplete:
       - name: Check the site
-        run: for f in index.html 404.html _redirects style.css; do test -f "site/$f"; done
+        run: for f in index.html 404.html _redirects _headers robots.txt style.css; do test -f "site/$f"; done
 
       - name: Deploy to production
         if: env.IS_PR != 'true' && env.IS_DEFAULT_BRANCH == 'true'

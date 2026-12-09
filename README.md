@@ -12,6 +12,8 @@ template for a new site (see [New site](https://cfsite.klaska.net/new-site/)).
   cfsite.klaska.net, path and query kept. Deployed with the site.
 - Cloudflare creates the DNS records and certificates on deploy. Never create a DNS record
   for either hostname by hand: the deploy refuses to replace one (error 100117).
+- Content signals: everything allowed (`search=yes, ai-input=yes, ai-train=yes`), in
+  `site/robots.txt` and as a `Content-Signal` header on every response (`site/_headers`).
 - Analytics: Cloudflare Web Analytics, added by the klaska.net zone (no tag in the code).
 
 ## Deploys and previews (`.github/workflows/deploy.yml`)

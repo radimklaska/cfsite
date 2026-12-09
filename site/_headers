@@ -1,0 +1,7 @@
+# Cloudflare Workers static assets headers: <path> then indented "Name: value" lines.
+# Explained on https://cfsite.klaska.net/hosting/#content-signals
+
+# Content Signals (https://contentsignals.org/), the same policy as robots.txt: every
+# use is allowed. On every response, so it travels with any page or file fetched alone.
+/*
+  Content-Signal: search=yes, ai-input=yes, ai-train=yes

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hosting · cfsite</title>
-  <meta name="description" content="An assets-only Cloudflare Worker on a custom domain: configuration, www redirect, 404 page, redirects, analytics, pinned tooling and the deploy token.">
+  <meta name="description" content="An assets-only Cloudflare Worker on a custom domain: configuration, www redirect, 404 page, redirects, content signals, analytics, pinned tooling and the deploy token.">
   <link rel="canonical" href="https://cfsite.klaska.net/hosting/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -75,6 +75,25 @@
       only demonstrates the feature: <a href="/new">/new</a> goes to the New site page. Jekyll
       skips files starting with <code>_</code>, so a Jekyll site needs
       <code>include: ["_redirects"]</code> in <code>_config.yml</code>.</p>
+
+    <h2 id="content-signals">Content signals: everything allowed</h2>
+    <p><a href="https://contentsignals.org/">Content signals</a> say what crawlers and AI may do
+      with the content: <code>search</code> (a search index and results with links),
+      <code>ai-input</code> (answers grounded in the page, agents) and <code>ai-train</code>
+      (training models). This site allows all three, in two places that say the same thing:</p>
+    <ul>
+      <li><a href="https://github.com/radimklaska/cfsite/blob/main/site/robots.txt">robots.txt</a>:
+        <code>Content-Signal: search=yes, ai-input=yes, ai-train=yes</code> in the
+        <code>User-agent: *</code> group, below the policy text that defines the signals;</li>
+      <li>a <code>Content-Signal</code> header with the same value on every response, set in
+        <a href="https://github.com/radimklaska/cfsite/blob/main/site/_headers">_headers</a>,
+        the static assets' headers file.</li>
+    </ul>
+    <p>A site that wants to keep its content out of training changes
+      <code>ai-train=yes</code> to <code>no</code> in both files. Cloudflare's
+      <a href="https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/">managed robots.txt</a>
+      is not used: it adds its own signals (<code>ai-train=no</code>) and blocks AI crawlers,
+      which is the opposite of what is wanted here.</p>
 
     <h2 id="analytics">Analytics</h2>
     <p>Cloudflare Web Analytics is switched on for the whole klaska.net zone with automatic

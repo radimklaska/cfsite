@@ -10,6 +10,8 @@ to the setup must update the page that explains it, and the other way round.
   `/hosting/`), `404.html`, `_redirects`, `style.css`, `favicon.svg`, `robots.txt`.
   The header/nav/footer is repeated in every page on purpose (no build step): change all
   pages together.
+- `site/_headers`: response headers (`Content-Signal` on every response). `site/robots.txt`
+  carries the same content signals: change both together.
 - `wrangler.jsonc`: assets-only Worker `cfsite`, custom domain cfsite.klaska.net.
 - `www-redirect/`: Worker `cfsite-www` on www.cfsite.klaska.net, 301 to the hostname
   without `www.`. Deployed by the production job after the site.
