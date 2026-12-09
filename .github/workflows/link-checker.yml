@@ -7,6 +7,8 @@ name: Link Checker
 # shows the 404 page), /new (exists only as a rule in site/_redirects).
 # Links to this repository's own files (github.com/<repo>/blob/main/...) are checked
 # against this checkout (--remap), so a PR that adds a file and links to it passes.
+# The same for this site's own absolute URLs (the url: line of the Markdown versions):
+# checked against site/, so a PR that adds a page passes before it is deployed.
 
 on:
   schedule:
@@ -37,5 +39,6 @@ jobs:
             --exclude 'no-such-page'
             --exclude '/new$'
             --remap 'https://github\.com/${{ github.repository }}/blob/main/(.*) file://${{ github.workspace }}/$1'
+            --remap 'https://cfsite\.klaska\.net/(.*) file://${{ github.workspace }}/site/$1'
             site/
           fail: true

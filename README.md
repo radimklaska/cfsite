@@ -14,6 +14,10 @@ template for a new site (see [New site](https://cfsite.klaska.net/new-site/)).
   for either hostname by hand: the deploy refuses to replace one (error 100117).
 - Content signals: everything allowed (`search=yes, ai-input=yes, ai-train=yes`), in
   `site/robots.txt` and as a `Content-Signal` header on every response (`site/_headers`).
+- Markdown versions for AI agents: `site/<page>/index.md` next to every `index.html`,
+  written by hand, linked from the page's `<head>`, a `Link` header (`site/_headers`) and
+  `site/llms.txt`. No `Accept: text/markdown` negotiation (that would need Worker code or
+  Cloudflare's Markdown for Agents, a paid-plan zone setting).
 - Analytics: Cloudflare Web Analytics, added by the klaska.net zone (no tag in the code).
 
 ## Deploys and previews (`.github/workflows/deploy.yml`)
