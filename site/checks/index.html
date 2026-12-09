@@ -85,7 +85,10 @@
       on purpose) and sites that block CI runners are excluded, each with a comment saying why.
       Links to private repositories always fail: they look like 404s from outside. Links to this
       repository's own files are checked against the pull request's files
-      (<code>--remap</code>), so a new file can be linked in the same pull request.</p>
+      (<code>--remap</code>), so a new file can be linked in the same pull request. The site's
+      own absolute URLs, such as the <code>url:</code> line of each
+      <a href="/hosting/#markdown">Markdown version</a>, are checked against
+      <code>site/</code> the same way, so a new page passes before it is deployed.</p>
 
     <h2 id="markdown">Markdown versions</h2>
     <p><a href="https://github.com/radimklaska/cfsite/blob/main/tests/markdown.test.mjs">tests/markdown.test.mjs</a> makes sure the

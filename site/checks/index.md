@@ -36,7 +36,7 @@ Details that make the numbers usable:
 
 ## Link checker
 
-[link-checker.yml](https://github.com/radimklaska/cfsite/blob/main/.github/workflows/link-checker.yml) runs [lychee](https://lychee.cli.rs/) over the published folder on pull requests, every Monday and by hand. Links that cannot work by design (this site links to a missing page on purpose) and sites that block CI runners are excluded, each with a comment saying why. Links to private repositories always fail: they look like 404s from outside. Links to this repository's own files are checked against the pull request's files (`--remap`), so a new file can be linked in the same pull request.
+[link-checker.yml](https://github.com/radimklaska/cfsite/blob/main/.github/workflows/link-checker.yml) runs [lychee](https://lychee.cli.rs/) over the published folder on pull requests, every Monday and by hand. Links that cannot work by design (this site links to a missing page on purpose) and sites that block CI runners are excluded, each with a comment saying why. Links to private repositories always fail: they look like 404s from outside. Links to this repository's own files are checked against the pull request's files (`--remap`), so a new file can be linked in the same pull request. The site's own absolute URLs, such as the `url:` line of each [Markdown version](/hosting/#markdown), are checked against `site/` the same way, so a new page passes before it is deployed.
 
 ## Markdown versions
 
