@@ -2,9 +2,16 @@
 # Explained on https://cfsite.klaska.net/hosting/#content-signals
 
 # Content Signals (https://contentsignals.org/), the same policy as robots.txt: every
-# use is allowed. On every response, so it travels with any page or file fetched alone.
+# use is allowed. On every response, so it travels with any page or file fetched alone
+# (Cloudflare does not apply _headers to the 404 page).
 /*
   Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+# Cloudflare serves .md and .txt without a charset; the files are UTF-8 (Klaška, →).
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+/*.txt
+  Content-Type: text/plain; charset=utf-8
 
 # The Markdown version of each page, explained on
 # https://cfsite.klaska.net/hosting/#markdown. One rule per page (a /:page/ rule would
