@@ -1,0 +1,14 @@
+# cfsite
+
+> How Radim Klaška's static sites are hosted on Cloudflare Workers, with pull request previews and checks. The site is built the way it describes, and its repository is the template for a new site.
+
+Each page below is the Markdown version of the page at the same path without `index.md` (for example /hosting/index.md is https://cfsite.klaska.net/hosting/). All content may be used for search, AI input and AI training (Content-Signal: search=yes, ai-input=yes, ai-train=yes). Source: https://github.com/radimklaska/cfsite
+
+## Pages
+
+- [Static sites on Cloudflare](/index.md): the principles, and where each feature is in the repository
+- [Hosting](/hosting/index.md): the assets-only Worker on a custom domain, www redirect, 404 page, redirects, content signals, Markdown versions, analytics, pinned tooling, deploy token, production deploys
+- [Pull requests](/pull-requests/index.md): a preview per pull request, the preview comment, QR code, cleanup
+- [Checks](/checks/index.md): visual regression against production, Lighthouse, link checker, Claude code review
+- [New site](/new-site/index.md): starting a new site from this repository
+- [Gotchas](/gotchas/index.md): problems met along the way, and their fixes

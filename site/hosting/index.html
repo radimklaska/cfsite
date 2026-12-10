@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hosting · cfsite</title>
-  <meta name="description" content="An assets-only Cloudflare Worker on a custom domain: configuration, www redirect, 404 page, redirects, analytics, pinned tooling and the deploy token.">
+  <meta name="description" content="An assets-only Cloudflare Worker on a custom domain: configuration, www redirect, 404 page, redirects, content signals, Markdown versions, analytics, pinned tooling and the deploy token.">
   <link rel="canonical" href="https://cfsite.klaska.net/hosting/">
+  <link rel="alternate" type="text/markdown" href="/hosting/index.md">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -75,6 +76,50 @@
       only demonstrates the feature: <a href="/new">/new</a> goes to the New site page. Jekyll
       skips files starting with <code>_</code>, so a Jekyll site needs
       <code>include: ["_redirects"]</code> in <code>_config.yml</code>.</p>
+
+    <h2 id="content-signals">Content signals: everything allowed</h2>
+    <p><a href="https://contentsignals.org/">Content signals</a> say what crawlers and AI may do
+      with the content: <code>search</code> (a search index and results with links),
+      <code>ai-input</code> (answers grounded in the page, agents) and <code>ai-train</code>
+      (training models). This site allows all three, in two places that say the same thing:</p>
+    <ul>
+      <li><a href="https://github.com/radimklaska/cfsite/blob/main/site/robots.txt">robots.txt</a>:
+        <code>Content-Signal: search=yes, ai-input=yes, ai-train=yes</code> in the
+        <code>User-agent: *</code> group, below the policy text that defines the signals;</li>
+      <li>a <code>Content-Signal</code> header with the same value on every response, set in
+        <a href="https://github.com/radimklaska/cfsite/blob/main/site/_headers">_headers</a>,
+        the static assets' headers file.</li>
+    </ul>
+    <p>A site that wants to keep its content out of training changes
+      <code>ai-train=yes</code> to <code>no</code> in both files. Cloudflare's
+      <a href="https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/">managed robots.txt</a>
+      is not used: it adds its own signals (<code>ai-train=no</code>) and blocks AI crawlers,
+      which is the opposite of what is wanted here.</p>
+
+    <h2 id="markdown">Markdown versions for agents</h2>
+    <p>Every page has a Markdown copy next to it, for AI agents and other tools that read text
+      rather than HTML: <a href="/hosting/index.md">/hosting/index.md</a> for this page. It holds
+      the page's main content without the navigation and footer, and is served as
+      <code>text/markdown; charset=utf-8</code>. Agents find it three ways:</p>
+    <ul>
+      <li><code>&lt;link rel="alternate" type="text/markdown" href="/hosting/index.md"&gt;</code>
+        in the page's <code>&lt;head&gt;</code>;</li>
+      <li>the same link as a <code>Link</code> header on the page's response, one rule per page
+        in <a href="https://github.com/radimklaska/cfsite/blob/main/site/_headers">_headers</a>;</li>
+      <li><a href="/llms.txt">/llms.txt</a>, which lists every Markdown page with a line about
+        each, as proposed on <a href="https://llmstxt.org/">llmstxt.org</a>.</li>
+    </ul>
+    <p>The Markdown files are written by hand and committed with the pages, so there is still no
+      build step. A test makes sure none of a page's text or links is missing from its Markdown
+      (<a href="/checks/#markdown">Checks</a>).</p>
+    <p>Not done here: answering <code>Accept: text/markdown</code> with Markdown on the page's
+      own URL. An assets-only Worker serves one file per path, so that needs either Worker code
+      on every request, or Cloudflare's
+      <a href="https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/">Markdown for Agents</a>,
+      a zone setting that converts the HTML at the edge and keeps the site's own
+      <code>Content-Signal</code> header. It needs a paid plan (Pro and up), and its
+      documentation does not say whether it converts responses from a Worker, so it is
+      untried here.</p>
 
     <h2 id="analytics">Analytics</h2>
     <p>Cloudflare Web Analytics is switched on for the whole klaska.net zone with automatic

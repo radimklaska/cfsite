@@ -6,6 +6,7 @@
   <title>New site · cfsite</title>
   <meta name="description" content="Start a new static site from this repository: names to change, the deploy token, the first deploy and checks.">
   <link rel="canonical" href="https://cfsite.klaska.net/new-site/">
+  <link rel="alternate" type="text/markdown" href="/new-site/index.md">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -45,7 +46,8 @@
           <li><code>.github/workflows/deploy.yml</code>: <code>PROD_URL</code>, the build step if
             the site is generated, <code>SITE_DIR</code> and the paths in <em>Check the site</em>;</li>
           <li><code>tests/visual.spec.mjs</code>: the production URL and the page list;</li>
-          <li><code>.github/workflows/link-checker.yml</code>: the folder and the exclusions;</li>
+          <li><code>.github/workflows/link-checker.yml</code>: the folder, the exclusions and the
+            hostname in the second <code>--remap</code>;</li>
           <li><code>README.md</code>, <code>CLAUDE.md</code> and of course <code>site/</code>.</li>
         </ul></li>
       <li><code>npm install</code>, and commit the updated <code>package-lock.json</code>.</li>

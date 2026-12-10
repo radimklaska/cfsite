@@ -1,0 +1,23 @@
+# Cloudflare Workers static assets headers: <path> then indented "Name: value" lines.
+# Explained on https://cfsite.klaska.net/hosting/#content-signals
+
+# Content Signals (https://contentsignals.org/), the same policy as robots.txt: every
+# use is allowed. On every response, so it travels with any page or file fetched alone.
+/*
+  Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+# The Markdown version of each page, explained on
+# https://cfsite.klaska.net/hosting/#markdown. One rule per page (a /:page/ rule would
+# also add the header to 404s); tests/markdown.test.mjs checks the list is complete.
+/
+  Link: </index.md>; rel="alternate"; type="text/markdown"
+/hosting/
+  Link: </hosting/index.md>; rel="alternate"; type="text/markdown"
+/pull-requests/
+  Link: </pull-requests/index.md>; rel="alternate"; type="text/markdown"
+/checks/
+  Link: </checks/index.md>; rel="alternate"; type="text/markdown"
+/new-site/
+  Link: </new-site/index.md>; rel="alternate"; type="text/markdown"
+/gotchas/
+  Link: </gotchas/index.md>; rel="alternate"; type="text/markdown"
