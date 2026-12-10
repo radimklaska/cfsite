@@ -88,7 +88,8 @@
         <code>User-agent: *</code> group, below the policy text that defines the signals;</li>
       <li>a <code>Content-Signal</code> header with the same value on every response, set in
         <a href="https://github.com/radimklaska/cfsite/blob/main/site/_headers">_headers</a>,
-        the static assets' headers file.</li>
+        the static assets' headers file. Cloudflare does not apply that file to the 404 page,
+        so that one goes without.</li>
     </ul>
     <p>A site that wants to keep its content out of training changes
       <code>ai-train=yes</code> to <code>no</code> in both files. Cloudflare's
@@ -100,7 +101,8 @@
     <p>Every page has a Markdown copy next to it, for AI agents and other tools that read text
       rather than HTML: <a href="/hosting/index.md">/hosting/index.md</a> for this page. It holds
       the page's main content without the navigation and footer, and is served as
-      <code>text/markdown; charset=utf-8</code>. Agents find it three ways:</p>
+      <code>text/markdown; charset=utf-8</code> (Cloudflare leaves out the charset unless
+      <code>_headers</code> sets it). Agents find it three ways:</p>
     <ul>
       <li><code>&lt;link rel="alternate" type="text/markdown" href="/hosting/index.md"&gt;</code>
         in the page's <code>&lt;head&gt;</code>;</li>

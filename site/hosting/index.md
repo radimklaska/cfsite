@@ -40,13 +40,13 @@ Optional. A `_redirects` file in the site folder holds 301s for moved URLs: exac
 [Content signals](https://contentsignals.org/) say what crawlers and AI may do with the content: `search` (a search index and results with links), `ai-input` (answers grounded in the page, agents) and `ai-train` (training models). This site allows all three, in two places that say the same thing:
 
 - [robots.txt](https://github.com/radimklaska/cfsite/blob/main/site/robots.txt): `Content-Signal: search=yes, ai-input=yes, ai-train=yes` in the `User-agent: *` group, below the policy text that defines the signals;
-- a `Content-Signal` header with the same value on every response, set in [_headers](https://github.com/radimklaska/cfsite/blob/main/site/_headers), the static assets' headers file.
+- a `Content-Signal` header with the same value on every response, set in [_headers](https://github.com/radimklaska/cfsite/blob/main/site/_headers), the static assets' headers file. Cloudflare does not apply that file to the 404 page, so that one goes without.
 
 A site that wants to keep its content out of training changes `ai-train=yes` to `no` in both files. Cloudflare's [managed robots.txt](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) is not used: it adds its own signals (`ai-train=no`) and blocks AI crawlers, which is the opposite of what is wanted here.
 
 ## Markdown versions for agents
 
-Every page has a Markdown copy next to it, for AI agents and other tools that read text rather than HTML: [/hosting/index.md](/hosting/index.md) for this page. It holds the page's main content without the navigation and footer, and is served as `text/markdown; charset=utf-8`. Agents find it three ways:
+Every page has a Markdown copy next to it, for AI agents and other tools that read text rather than HTML: [/hosting/index.md](/hosting/index.md) for this page. It holds the page's main content without the navigation and footer, and is served as `text/markdown; charset=utf-8` (Cloudflare leaves out the charset unless `_headers` sets it). Agents find it three ways:
 
 - `<link rel="alternate" type="text/markdown" href="/hosting/index.md">` in the page's `<head>`;
 - the same link as a `Link` header on the page's response, one rule per page in [_headers](https://github.com/radimklaska/cfsite/blob/main/site/_headers);

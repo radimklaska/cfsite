@@ -121,6 +121,12 @@ for (const p of pages) {
   });
 }
 
+test('Markdown and text files are served as UTF-8', () => {
+  const headers = read('_headers');
+  assert.match(headers, /^\/\*\.md\n +Content-Type: text\/markdown; charset=utf-8$/m);
+  assert.match(headers, /^\/\*\.txt\n +Content-Type: text\/plain; charset=utf-8$/m);
+});
+
 test('robots.txt and the Content-Signal header say the same', () => {
   const robots = read('robots.txt').match(/^Content-Signal: *(.+)$/m)?.[1].trim();
   const header = read('_headers').match(/^\/\*\n(?: +.*\n)*? +Content-Signal: *(.+)$/m)?.[1].trim();
