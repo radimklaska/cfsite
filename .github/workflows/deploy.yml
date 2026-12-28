@@ -110,8 +110,8 @@ jobs:
       - name: Check the site
         run: for f in index.html index.md 404.html _redirects _headers robots.txt llms.txt style.css; do test -f "site/$f"; done
 
-      # tests/*.test.mjs: every page's Markdown version is complete and linked, and the
-      # content signals agree. Before any upload, so neither a preview nor production
+      # tests/*.test.mjs: every page's Markdown version is complete and linked, the
+      # content signals agree and no conflict markers are left. Before any upload, so neither a preview nor production
       # gets an incomplete one.
       - name: Test the site files
         run: npm test

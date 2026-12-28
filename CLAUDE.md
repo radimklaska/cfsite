@@ -25,7 +25,8 @@ to the setup must update the page that explains it, and the other way round.
   `tests/visual-report.mjs`: job summary table, comment row data and the self-contained
   diffs page (uploaded unzipped, opens in the browser).
 - `scripts/template.mjs`: `new` writes a site under its own names, `update` (run in the site)
-  merges later template changes into it; `tests/template.test.mjs`. Client sites depend on it:
+  merges later template changes into it; `tests/template.test.mjs`,
+  `tests/conflicts.test.mjs` (no conflict markers left). Client sites depend on it:
   a name of this site added to any file outside `site/` must be one that `render()` replaces.
 - `scripts/create-deploy-token.sh`: per-repo Cloudflare token -> repo secrets.
 

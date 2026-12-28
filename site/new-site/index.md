@@ -29,7 +29,7 @@ Each site lives on its own, and changes made here reach it as a pull request. In
 node scripts/template.mjs update
 ```
 
-It reads from `template.json` which commit of the template the site has, and merges what changed since then into the site's files. What the site changed for itself stays, and `site/`, `README.md` and `CLAUDE.md` are never touched. When both changed the same lines, the file gets conflict markers and the script lists it. Commit the result and open a pull request: its preview and the [visual comparison](/checks/#visual) show whether the site still looks the same.
+It reads from `template.json` which commit of the template the site has, and merges what changed since then into the site's files. What the site changed for itself stays, and `site/`, `README.md` and `CLAUDE.md` are never touched. When both changed the same lines, the file gets conflict markers and the script lists it; `npm test`, and so the deploy, fails until they are gone. Commit the result and open a pull request: its preview and the [visual comparison](/checks/#visual) show whether the site still looks the same.
 
 A change to the pages themselves, such as a new header or tag, is not part of this. The site's author or its generator adds that.
 

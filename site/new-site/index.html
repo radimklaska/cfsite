@@ -70,7 +70,7 @@
       merges what changed since then into the site's files. What the site changed for itself
       stays, and <code>site/</code>, <code>README.md</code> and <code>CLAUDE.md</code> are never
       touched. When both changed the same lines, the file gets conflict markers and the script
-      lists it. Commit the result and open a pull request: its preview and the
+      lists it; <code>npm test</code>, and so the deploy, fails until they are gone. Commit the result and open a pull request: its preview and the
       <a href="/checks/#visual">visual comparison</a> show whether the site still looks the
       same.</p>
     <p>A change to the pages themselves, such as a new header or tag, is not part of this. The
