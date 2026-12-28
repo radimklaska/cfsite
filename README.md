@@ -2,7 +2,8 @@
 
 How Radim Klaška's static sites are hosted on Cloudflare, published at
 **https://cfsite.klaska.net**, and built exactly the way it describes. It is also the
-template for a new site (see [New site](https://cfsite.klaska.net/new-site/)).
+template for a new site: `scripts/template.mjs new` writes one, and `template.mjs update` in
+that site merges later template changes (see [New site](https://cfsite.klaska.net/new-site/)).
 
 ## Hosting
 

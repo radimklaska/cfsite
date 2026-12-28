@@ -8,7 +8,7 @@ url: https://cfsite.klaska.net/
 
 How the klaska.net sites are hosted, previewed and checked. This site is built exactly that way, so everything described here is running underneath this page.
 
-It is also the starting point for a new site: copy [the repository](https://github.com/radimklaska/cfsite), change a few names ([New site](/new-site/)) and the whole setup comes with it.
+It is also the starting point for a new site: a script copies [the repository](https://github.com/radimklaska/cfsite) under new names ([New site](/new-site/)), the whole setup comes with it, and [later changes](/new-site/#update) can be merged in.
 
 ## Principles
 
@@ -41,6 +41,7 @@ It is also the starting point for a new site: copy [the repository](https://gith
 | [Markdown completeness test](/checks/#markdown) | [tests/markdown.test.mjs](https://github.com/radimklaska/cfsite/blob/main/tests/markdown.test.mjs) |
 | [Link checker](/checks/#links) | [.github/workflows/link-checker.yml](https://github.com/radimklaska/cfsite/blob/main/.github/workflows/link-checker.yml) |
 | [Claude code review](/checks/#claude) | [.github/workflows/claude-code-review.yml](https://github.com/radimklaska/cfsite/blob/main/.github/workflows/claude-code-review.yml) |
+| [New site from the template, later updates](/new-site/) | [scripts/template.mjs](https://github.com/radimklaska/cfsite/blob/main/scripts/template.mjs) |
 | [Docs in the repository](/new-site/#docs) | [README.md](https://github.com/radimklaska/cfsite/blob/main/README.md), [CLAUDE.md](https://github.com/radimklaska/cfsite/blob/main/CLAUDE.md) |
 
 Try it: [/new](/new) is a redirect to the New site page, and [a missing page](/no-such-page) shows the custom 404.

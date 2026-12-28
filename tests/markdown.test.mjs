@@ -6,7 +6,7 @@
  * page's <head>, from a Link header in site/_headers and from site/llms.txt. The
  * Markdown must hold all of the page's <main>: the same headings, every paragraph, list
  * item, table cell and code block as text in the same order, and every link target. The
- * header, navigation and footer are left out on purpose. Extra text is allowed.
+ * header, navigation, footer and forms are left out on purpose. Extra text is allowed.
  *
  * No dependencies: node --test tests/*.test.mjs (npm test). Runs in the deploy job.
  */
@@ -47,7 +47,7 @@ const BLOCK = /<\/?(?:p|li|ul|ol|h[1-6]|pre|table|thead|tbody|tr|td|th|blockquot
 
 /** The text blocks, headings and link targets of a page's <main>. */
 function htmlContent(html) {
-  const main = html.match(/<main>([\s\S]*?)<\/main>/)?.[1];
+  const main = html.match(/<main>([\s\S]*?)<\/main>/)?.[1].replace(/<form\b[\s\S]*?<\/form>/g, '');
   assert.ok(main, 'no <main> element');
   const headings = [...main.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h[1-6]>/g)].map(
     (m) => `${'#'.repeat(m[1])} ${norm(decode(m[2].replace(/<[^>]+>/g, '')))}`,

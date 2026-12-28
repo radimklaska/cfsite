@@ -32,14 +32,15 @@ const RESULTS_DIR = 'visual-results';
 
 if (!PREVIEW) throw new Error('PREVIEW_URL is not set');
 
-// Every page, plus a missing path so the 404 page is compared too.
+// Every page (each index.html under site/, found on disk so a new one cannot be
+// forgotten), plus a missing path so the 404 page is compared too.
+const SITE = path.join(import.meta.dirname, '..', 'site');
 const pages = [
-  { name: 'home', path: '/' },
-  { name: 'hosting', path: '/hosting/' },
-  { name: 'pull-requests', path: '/pull-requests/' },
-  { name: 'checks', path: '/checks/' },
-  { name: 'new-site', path: '/new-site/' },
-  { name: 'gotchas', path: '/gotchas/' },
+  ...fs.readdirSync(SITE, { recursive: true })
+    .filter((f) => path.basename(f) === 'index.html')
+    .map((f) => path.dirname(f).split(path.sep).join('/'))
+    .sort()
+    .map((dir) => (dir === '.' ? { name: 'home', path: '/' } : { name: dir.replaceAll('/', '-'), path: `/${dir}/` })),
   { name: 'not-found', path: '/no-such-page' },
 ];
 

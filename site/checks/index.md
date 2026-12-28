@@ -16,7 +16,7 @@ A page fails on either of two limits: more than 0.2 % of its pixels differ (broa
 
 - A pull request that changes how a page looks fails it **on purpose**. The preview comment says which pages differ and by how much, and links a single page that shows the preview, production and the difference side by side ([tests/visual-report.mjs](https://github.com/radimklaska/cfsite/blob/main/tests/visual-report.mjs)). It is uploaded unzipped, so it opens straight in the browser. If the change is what you wanted, merge anyway.
 - The job summary lists every page with its share of differing pixels and the change in page height.
-- The page list is explicit, and includes a missing page so the 404 is compared too.
+- Every `index.html` under `site/` is compared, plus a missing page for the 404.
 - Parts that differ on every load (dates, live data) are masked by selector rather than by raising the tolerance. For pages that render live API data, fetch each response once and replay it to both sides, and freeze the clock.
 
 Variant, not used here: on a site where pull requests are mostly content edits, run the comparison only when the toolchain changes (templates, styles, dependencies), since content edits change pages on purpose.
@@ -43,7 +43,7 @@ Details that make the numbers usable:
 [tests/markdown.test.mjs](https://github.com/radimklaska/cfsite/blob/main/tests/markdown.test.mjs) makes sure the hand-written [Markdown versions](/hosting/#markdown) keep up with the pages. It runs in the deploy job before anything is uploaded, so an incomplete Markdown page stops both the preview and the production deploy. Locally: `npm test`.
 
 - Every page (each `index.html` under `site/`, found on disk, so a new page cannot be forgotten) has an `index.md`, linked from its `<head>`, from a `Link` rule in `_headers` and from `llms.txt`.
-- The Markdown holds all of the page's `<main>`: the same headings at the same levels, every paragraph, list item, table cell and code block in the same order, and every link target. Emphasis, code marks and line wrapping do not count. The navigation and footer are left out on purpose, and extra text is allowed.
+- The Markdown holds all of the page's `<main>`: the same headings at the same levels, every paragraph, list item, table cell and code block in the same order, and every link target. Emphasis, code marks and line wrapping do not count. The navigation, footer and forms are left out on purpose, and extra text is allowed.
 - `robots.txt` and the `Content-Signal` header in `_headers` say the same.
 
 No dependencies: Node's own test runner, and the pages are simple enough to read with regular expressions.

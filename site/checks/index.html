@@ -48,7 +48,7 @@
         wanted, merge anyway.</li>
       <li>The job summary lists every page with its share of differing pixels and the change in
         page height.</li>
-      <li>The page list is explicit, and includes a missing page so the 404 is compared too.</li>
+      <li>Every <code>index.html</code> under <code>site/</code> is compared, plus a missing page for the 404.</li>
       <li>Parts that differ on every load (dates, live data) are masked by selector rather than
         by raising the tolerance. For pages that render live API data, fetch each response once
         and replay it to both sides, and freeze the clock.</li>
@@ -103,7 +103,7 @@
       <li>The Markdown holds all of the page's <code>&lt;main&gt;</code>: the same headings at
         the same levels, every paragraph, list item, table cell and code block in the same
         order, and every link target. Emphasis, code marks and line wrapping do not count. The
-        navigation and footer are left out on purpose, and extra text is allowed.</li>
+        navigation, footer and forms are left out on purpose, and extra text is allowed.</li>
       <li><code>robots.txt</code> and the <code>Content-Signal</code> header in
         <code>_headers</code> say the same.</li>
     </ul>
