@@ -37,6 +37,10 @@ A change to the pages themselves, such as a new header or tag, is not part of th
 
 Every site's `README.md` and `CLAUDE.md` say where it is hosted, how deploys and previews work, which secrets it needs, and the DNS caveat. CLAUDE.md is what an AI assistant reads first, so the rules that matter (changes only through pull requests, versions stay pinned, never create the DNS record by hand) go there.
 
+## Licence
+
+Free for non-commercial use with credit, under [CC BY-NC 4.0](https://github.com/radimklaska/cfsite/blob/main/LICENSE). Commercial use, for example a company's website or sites you make for customers, needs a separate, paid licence: write to [radim@klaska.net](mailto:radim@klaska.net) to agree on it. The fee can be paid through [GitHub Sponsors](https://github.com/sponsors/radimklaska). How to give credit is in the [README](https://github.com/radimklaska/cfsite/blob/main/README.md).
+
 ## Variants, not used here
 
 - **A generator** (Jekyll, Hugo, …): build it in the deploy job and point `assets.directory` and `SITE_DIR` at its output.

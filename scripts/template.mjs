@@ -16,6 +16,9 @@
  * (conflict markers inside, or listed as removed from the template), 1 error.
  *
  * No dependencies besides git.
+ *
+ * Part of cfsite by Radim Klaška, https://cfsite.klaska.net, CC BY-NC 4.0. Commercial use needs
+ * a separate licence: https://cfsite.klaska.net/new-site/#licence
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -28,8 +31,9 @@ const STATE = 'template.json';
 
 // The site's own: `new` copies them as a starting point, `update` never touches them.
 const isOwn = (f) => f.startsWith('site/') || f === 'README.md' || f === 'CLAUDE.md' || f === STATE;
-// Only for the template itself.
-const isTemplateOnly = (f) => f === 'tests/template.test.mjs';
+// Only for the template itself. Its LICENSE would claim the site's own content too; the credit
+// in the comment above goes with the script instead.
+const isTemplateOnly = (f) => f === 'tests/template.test.mjs' || f === 'LICENSE';
 // Holds the names it looks for, so they are not replaced in it.
 const isLiteral = (f) => f === 'scripts/template.mjs';
 

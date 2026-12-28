@@ -28,6 +28,9 @@ to the setup must update the page that explains it, and the other way round.
   merges later template changes into it; `tests/template.test.mjs`,
   `tests/conflicts.test.mjs` (no conflict markers left). Client sites depend on it:
   a name of this site added to any file outside `site/` must be one that `render()` replaces.
+- `LICENSE`: CC BY-NC 4.0, the official text unchanged. The terms for credit, commercial use and
+  contributions are in README.md and `site/new-site/`: change both together. Sites don't get a
+  copy; the credit in `scripts/template.mjs` goes with them.
 - `scripts/create-deploy-token.sh`: per-repo Cloudflare token -> repo secrets.
 
 ## Rules
