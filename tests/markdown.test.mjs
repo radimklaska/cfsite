@@ -53,7 +53,7 @@ function htmlContent(html) {
     (m) => `${'#'.repeat(m[1])} ${norm(decode(m[2].replace(/<[^>]+>/g, '')))}`,
   );
   const hrefs = [...main.matchAll(/<a\s[^>]*\bhref="([^"]*)"/g)].map((m) => decode(m[1]));
-  const blocks = decode(main.replace(BLOCK, '\u0000').replace(/<[^>]+>/g, ''))
+  const blocks = decode(main.replace(/<br\b[^>]*>/g, ' ').replace(BLOCK, '\u0000').replace(/<[^>]+>/g, ''))
     .split('\u0000')
     .map(norm)
     .filter(Boolean);
