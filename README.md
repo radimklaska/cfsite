@@ -59,7 +59,7 @@ PREVIEW_URL=http://localhost:8787 npx playwright test   # visual test against pr
   both links. In a repository, the README is a good place. On a published site that reuses these
   pages or their style, put it where visitors can see it, such as the footer.
 - **Commercial use** needs a separate, paid licence, for example for a company's website or for
-  sites you make for customers. [Open an issue](https://github.com/radimklaska/cfsite/issues) to
+  sites you make for customers. Write to [radim@klaska.net](mailto:radim@klaska.net) to
   agree on it; the fee can be paid through
   [GitHub Sponsors](https://github.com/sponsors/radimklaska). A sponsorship alone is not a
   licence: it applies once Radim Klaška confirms it in writing.

@@ -39,7 +39,7 @@ Every site's `README.md` and `CLAUDE.md` say where it is hosted, how deploys and
 
 ## Licence
 
-Free for non-commercial use with credit, under [CC BY-NC 4.0](https://github.com/radimklaska/cfsite/blob/main/LICENSE). Commercial use, for example a company's website or sites you make for customers, needs a separate, paid licence: [open an issue](https://github.com/radimklaska/cfsite/issues) to agree on it. The fee can be paid through [GitHub Sponsors](https://github.com/sponsors/radimklaska). How to give credit is in the [README](https://github.com/radimklaska/cfsite/blob/main/README.md).
+Free for non-commercial use with credit, under [CC BY-NC 4.0](https://github.com/radimklaska/cfsite/blob/main/LICENSE). Commercial use, for example a company's website or sites you make for customers, needs a separate, paid licence: write to [radim@klaska.net](mailto:radim@klaska.net) to agree on it. The fee can be paid through [GitHub Sponsors](https://github.com/sponsors/radimklaska). How to give credit is in the [README](https://github.com/radimklaska/cfsite/blob/main/README.md).
 
 ## Variants, not used here
 
