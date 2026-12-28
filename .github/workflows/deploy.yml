@@ -1,8 +1,8 @@
 name: Deploy to Cloudflare
 
-# Explained on https://cfsite.klaska.net/pull-requests/ and /checks/. For a new site,
-# replace cfsite.klaska.net (see /new-site/), check WORKERS_SUBDOMAIN
-# and SITE_DIR, and adjust the build step.
+# Explained on https://cfsite.klaska.net/pull-requests/ and /checks/. A new site gets
+# its own names from scripts/template.mjs (see /new-site/); a site that is generated also
+# changes SITE_DIR and the build step.
 # Deploys the site (assets.directory in wrangler.jsonc) to Cloudflare
 # (assets-only Worker).
 #   push to main     -> production (cfsite.klaska.net), plus the Worker in www-redirect/
@@ -113,8 +113,8 @@ jobs:
       - name: Check the site
         run: for f in index.html index.md 404.html _redirects _headers robots.txt llms.txt style.css; do test -f "site/$f"; done
 
-      # tests/*.test.mjs: every page's Markdown version is complete and linked, and the
-      # content signals agree. Before any upload, so neither a preview nor production
+      # tests/*.test.mjs: every page's Markdown version is complete and linked, the
+      # content signals agree and no conflict markers are left. Before any upload, so neither a preview nor production
       # gets an incomplete one.
       - name: Test the site files
         run: npm test
