@@ -6,8 +6,9 @@
 #
 # Explained on https://cfsite.klaska.net/hosting/#deploy-token.
 # Needs in ~/.env: CF_API_TOKEN (account-owned token allowed to create account tokens)
-# and CLOUDFLARE_ACCOUNT_ID. Needs gh logged in as the repo owner.
-# GH_OWNER (default radimklaska) and CF_ZONE (default klaska.net) override the defaults.
+# and CLOUDFLARE_ACCOUNT_ID. Needs gh logged in with admin rights on the repo.
+# GH_OWNER (default: the account gh is logged in as) and CF_ZONE (default klaska.net)
+# override the defaults.
 # Permissions:
 #   zone ($CF_ZONE): Zone Read, Workers Routes Write
 #   account:         Workers Scripts Write, Account Settings Read
@@ -16,7 +17,7 @@
 set -euo pipefail
 
 repo=${1:?usage: $0 <github-repo-name>}
-gh_repo="${GH_OWNER:-radimklaska}/$repo"
+gh_repo="${GH_OWNER:-$(gh api user --jq .login)}/$repo"
 zone_name=${CF_ZONE:-klaska.net}
 
 set -a; . ~/.env; set +a
