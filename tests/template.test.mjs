@@ -55,7 +55,8 @@ test('a new site has its own names, links to the documentation stay', (t) => {
   assert.match(site.read('.github/workflows/link-checker.yml'), /'https:\/\/web\\\.novak\\\.example\/\(/);
   assert.match(site.read('scripts/create-deploy-token.sh'), /CF_ZONE:-novak\.example\}/);
   assert.equal(JSON.parse(site.read('package-lock.json')).name, 'novak');
-  assert.ok(!site.has('tests/template.test.mjs'));
+  assert.ok(!site.has('tests/template.test.mjs') && !site.has('LICENSE'));
+  assert.match(site.read('scripts/template.mjs'), /Radim Klaška, https:\/\/cfsite\.klaska\.net, CC BY-NC 4\.0/);
 
   const managed = execFileSync('git', ['-C', ROOT, 'ls-files', '-z', '--cached', '--others', '--exclude-standard']).toString().split('\0')
     .filter((f) => f && site.has(f) && !/^(site\/|README\.md|CLAUDE\.md|scripts\/template\.mjs)/.test(f));

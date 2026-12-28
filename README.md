@@ -49,3 +49,20 @@ npx wrangler dev                                   # http://localhost:8787, with
 npm test                                           # Markdown versions complete, content signals agree
 PREVIEW_URL=http://localhost:8787 npx playwright test   # visual test against production
 ```
+
+## Licence
+
+© 2026 Radim Klaška. Free for non-commercial use with credit, under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (`LICENSE`).
+
+- **Credit:** "Based on [cfsite](https://cfsite.klaska.net) by Radim Klaška, CC BY-NC 4.0", with
+  both links. In a repository, the README is a good place. On a published site that reuses these
+  pages or their style, put it where visitors can see it, such as the footer.
+- **Commercial use** needs a separate, paid licence, for example for a company's website or for
+  sites you make for customers. [Open an issue](https://github.com/radimklaska/cfsite/issues) to
+  agree on it; the fee can be paid through
+  [GitHub Sponsors](https://github.com/sponsors/radimklaska). A sponsorship alone is not a
+  licence: it applies once Radim Klaška confirms it in writing.
+- **Contributions:** you keep the copyright to your contribution. By opening a pull request you
+  license it under CC BY-NC 4.0 and allow Radim Klaška to also license it to others under
+  other terms, including paid ones.
