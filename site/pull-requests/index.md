@@ -10,7 +10,9 @@ Every pull request gets a live copy of the site, linked in a comment, and the co
 
 ## A preview per pull request
 
-`wrangler preview --name pr-<N>` uploads the site as a [Workers Preview](https://developers.cloudflare.com/workers/configuration/previews/) at `https://pr-<N>-<worker>.<account>.workers.dev`, updated on every push. Each push also gets its own version URL, so the state of any commit stays reachable. Production is untouched until the merge.
+`wrangler preview --name pr-<N>` uploads the site as a [Workers Preview](https://developers.cloudflare.com/workers/configuration/previews/) at `https://pr-<N>-<worker>.<account>.workers.dev`, updated on every push. Each push also gets its own version URL, so the state of any commit stays reachable. Production is untouched until the merge to `main`.
+
+Pull requests into a `dev` branch get the same preview and checks. The branch is optional: it collects changes until they are ready, and merging into it deploys nothing.
 
 It needs `"previews": {}` in `wrangler.jsonc`. If the Worker does not exist yet, the first preview creates it, without a route, so pull requests work even before the first production deploy.
 

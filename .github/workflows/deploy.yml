@@ -7,7 +7,10 @@ name: Deploy to Cloudflare
 # (assets-only Worker).
 #   push to main     -> production (cfsite.klaska.net), plus the Worker in www-redirect/
 #                       that sends www.cfsite.klaska.net to it
-#   PR opened/pushed -> a Preview named pr-<N> on workers.dev (noindex), linked in a
+#   push to dev      -> nothing: dev is optional, for collecting changes until they
+#                       are merged to main
+#   PR opened/pushed -> (into main or dev)
+#                       a Preview named pr-<N> on workers.dev (noindex), linked in a
 #                       new PR comment per deploy (preview, commit, run, QR code for
 #                       phones; earlier preview comments are collapsed as outdated),
 #                       visual regression against production (job `visual`,
@@ -25,7 +28,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, dev]
     types: [opened, synchronize, reopened, closed]
   workflow_dispatch: {}
 
@@ -220,7 +223,7 @@ jobs:
           | 🖼️ Visual | running... |
           | 🔦 Lighthouse | running... |
 
-          Production is unchanged until the PR is merged. The preview is deleted when the PR is closed.
+          Production is unchanged until this is merged to \`main\`. The preview is deleted when the PR is closed.
           EOF
           )
           read -r id node < <(gh api "repos/$REPO/issues/$PR/comments" -f body="$body" --jq '"\(.id) \(.node_id)"')
