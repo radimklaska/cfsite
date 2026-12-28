@@ -35,7 +35,10 @@
       <a href="https://developers.cloudflare.com/workers/configuration/previews/">Workers Preview</a>
       at <code>https://pr-&lt;N&gt;-&lt;worker&gt;.&lt;account&gt;.workers.dev</code>, updated on
       every push. Each push also gets its own version URL, so the state of any commit stays
-      reachable. Production is untouched until the merge.</p>
+      reachable. Production is untouched until the merge to <code>main</code>.</p>
+    <p>Pull requests into a <code>dev</code> branch get the same preview and checks. The branch
+      is optional: it collects changes until they are ready, and merging into it deploys
+      nothing.</p>
     <p>It needs <code>"previews": {}</code> in <code>wrangler.jsonc</code>. If the Worker does
       not exist yet, the first preview creates it, without a route, so pull requests work even
       before the first production deploy.</p>

@@ -26,7 +26,8 @@ template for a new site (see [New site](https://cfsite.klaska.net/new-site/)).
 - Push to `main` (or run the workflow by hand on `main`): production, site and www
   redirect. A manual run on
   any other branch fails and deploys nothing.
-- Pull request: a Workers Preview `pr-<N>`, a new comment per deploy with the preview
+- Pull request into `main` or `dev` (optional, collects changes; a push to it deploys
+  nothing): a Workers Preview `pr-<N>`, a new comment per deploy with the preview
   URL, this commit's URL, the run, a QR code and Lighthouse scores; older preview comments
   are collapsed. Jobs `visual` (screenshots vs production; `tests/visual-report.mjs` makes
   the diffs page) and `lighthouse`; job `comment` writes both results into the comment.
